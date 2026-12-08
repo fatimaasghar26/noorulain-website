@@ -7,11 +7,13 @@ const NOVELS=[
    syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
   {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar',
-   line:'ایک انکار، جس نے سب کچھ بدل دیا۔',
+   line:'کچھ کہانیاں محبت سے شروع ہوتی ہیں، اور انا پر ختم ہو جاتی ہیں۔',status:'Complete',genre:'Romantic tragedy, family drama',
+   about:["داستانِ انکار ایک ایسے دل کی کہانی ہے جس نے محبت کو محسوس تو کیا، مگر قبول نہ کر سکا۔", "یہ وہ سفر ہے جہاں جذبات سچے تھے، مگر فیصلے غلط۔ جہاں خاموشی چیخوں سے زیادہ گونجتی رہی، اور ایک لفظ “نہیں” نے برسوں کی چاہت کو راکھ کر دیا۔", "یہ صرف دو دلوں کی جدائی نہیں، بلکہ ایک خاندان کے بکھرنے، رشتوں کے ٹوٹنے، اور دیر سے ہونے والے احساس کی داستان ہے۔", "یہاں سوال صرف محبت کا نہیں، یہاں سوال ہے: کیا غرور کی قیمت ہمیشہ پچھتاوا ہی ہوتی ہے؟"],
    syn:'A single refusal, spoken at an unexpected moment, sets a household against itself. A story about the courage it takes to say no, and what it costs to keep saying it.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
   {slug:'dastan-e-inkaar-eid',read:'https://novelstudiopk.com/2026/03/21/novels/dastan-e-inkar-by-noorulain-complete-eid-special/#flipbook-df_19253/1/',tag:'Eid special',img:'covers/dastan-e-inkaar-eid.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar (Eid special)',
-   line:'عید کے موقع پر ایک خاص داستان۔',
+   line:'',
+   about:["٢١ مارچ کا دن صرف عید کی خوشیوں کا دن ہی نہیں تھا، بلکہ اس دن ایک اور خاص خوشی بھی تھی۔ یہ دن ادھم کی سالگرہ کا دن تھا۔", "درحقیقت یہ دن صرف ادھم کے لیے ہی خاص نہیں تھا بلکہ اس کے لکھنے والی کے لیے بھی اتنا ہی اہم تھا، کیونکہ یہی وہ دن تھا جب ادھم کے کردار کو تخلیق کرنے والی بھی اس دنیا میں آئی تھی۔", "یوں ٢١ مارچ ایک ایسی تاریخ بن گئی جس میں عید کی خوشی، ادھم کی سالگرہ اور اس کے خالق کی سالگرہ، تینوں خوشیاں ایک ساتھ سمٹ آئی تھیں۔"],
    syn:'The Eid special of Dastaan-e-Inkaar, published separately from the complete novel.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
   {slug:'humsafar-mere-jaisa',read:'https://novelstudiopk.com/2026/06/09/uncategorized/humsafar-mara-jasa-by-noor-ul-ain-complete/#flipbook-df_20116/1/',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mere Jaisa',
@@ -131,9 +133,9 @@ const renderNovel=()=>{
       <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novels by Noorulain. Choose a cover to read more.</p>
       <div class="list">${NOVELS.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
-        <p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>
-        <p style="max-width:60ch">${n.syn}</p><span class="more-link">Read more</span></div></a>`).join('')}</div>
-      <p class="note" style="margin-top:28px">Synopses are placeholders.</p></div></section>`;
+        ${n.line?`<p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>`:''}
+        ${n.about?`<p class="ur d-about" lang="ur" dir="rtl">${n.about[0]}</p>`:`<p style="max-width:60ch">${n.syn}</p>`}<span class="more-link">Read more</span></div></a>`).join('')}</div>
+      <p class="note" style="margin-top:28px">English synopses are placeholders.</p></div></section>`;
     return;
   }
   const L=NOVELS.length,n=NOVELS[i],prev=NOVELS[(i+L-1)%L],next=NOVELS[(i+1)%L];
@@ -142,11 +144,11 @@ const renderNovel=()=>{
     <div class="detail"><span class="cover">${cover(n)}</span>
     <div><h1 class="ur d-ur" lang="ur" dir="rtl">${n.ur}</h1>
       <p class="d-tr" style="margin-bottom:22px">${n.tr}</p>
-      <p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>
-      <p style="max-width:58ch">${n.syn}</p>
-      <ul class="meta"><li>Urdu</li><li>${n.form||'Novel'}</li>${n.tag?`<li>${n.tag}</li>`:''}</ul>
+      ${n.line?`<p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>`:''}
+      ${n.about?n.about.map(t=>`<p class="ur d-about" lang="ur" dir="rtl">${t}</p>`).join(''):`<p style="max-width:58ch">${n.syn}</p>`}
+      <ul class="meta"><li>Urdu</li><li>${n.form||'Novel'}</li>${n.status?`<li>${n.status}</li>`:''}${n.genre?`<li>${n.genre}</li>`:''}${n.tag?`<li>${n.tag}</li>`:''}</ul>
       <div class="actions">${n.read?`<a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a>`:`<a class="btn" href="${IG}">Ask on Instagram</a>`}</div>
-      <p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p></div></div>
+      ${n.about&&n.img?'':`<p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p>`}</div></div>
     <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
     <section class="band"><div class="wrap"><h2>More by Noorulain</h2>
     <div class="others">${NOVELS.filter(o=>o!==n).map(bookCard).join('')}</div></div></section>`;

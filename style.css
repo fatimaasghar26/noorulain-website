@@ -96,8 +96,9 @@ h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:18px}
 .detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,84px);align-items:center}
 .detail .cover{max-width:420px;width:100%}
 .d-ur{font-size:clamp(40px,6vw,70px);margin:0;text-align:left;line-height:1.9}
-.d-tr{font:italic clamp(24px,2.6vw,32px)/1.2 'Cormorant Garamond',serif;margin:0 0 2px}
+.d-tr{font:italic clamp(24px,2.6vw,32px)/1.2 'Cormorant Garamond',serif;margin:14px 0 6px}
 .d-en{color:var(--soft);margin:0 0 22px}
+.d-about{font-size:clamp(17px,1.7vw,20px);line-height:2.3;text-align:right;max-width:38em;margin:0 0 10px}
 .d-line{font-size:clamp(20px,2.2vw,26px);text-align:left;margin:0 0 18px;color:var(--accent);line-height:2.2}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
 .meta li{padding:6px 14px;border:1px solid var(--edge);border-radius:999px;font-size:14px;font-weight:400}
