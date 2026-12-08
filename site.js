@@ -2,10 +2,6 @@
 /* ---------- the five novels (synopses are placeholders until the author supplies her own) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
-  {slug:'dastan-baqi-hai',upcoming:true,tag:'Coming soon',img:'covers/dastan-baqi-hai.jpg',form:'Short story collection',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
-   line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
-   syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. Stories about memory, inheritance and the words that outlive us.',
-   motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
   {slug:'saaye-gawah-hain',upcoming:true,form:'Novel',tag:'Ongoing',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
    line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[],syn:'',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
@@ -33,7 +29,11 @@ const NOVELS=[
    line:'',
    about:["باران اور لالین کی محبت صرف جذبات کی کہانی نہیں بلکہ قربانی، جدائی، انتقام اور وفاداری کا امتحان ہے۔ جائیداد کی لالچ، اغوا، جان لیوا تعاقب اور گولیوں کی بارش کے درمیان دونوں ہر آزمائش کا سامنا کرتے ہیں۔", "کیا ان کی محبت ہر سازش پر غالب آ سکے گی، یا قسمت انہیں ہمیشہ کے لیے جدا کر دے گی؟"],
    syn:'Some partings only look final in hindsight. A novel of distance, waiting and the people we carry with us long after we have let go.',
-   motif:'boats',p:{a:'#e5eff6',b:'#bdd3e3',ink:'#2d475f',lt:'#f6fbfe',gr:'#86a8c2'}}
+   motif:'boats',p:{a:'#e5eff6',b:'#bdd3e3',ink:'#2d475f',lt:'#f6fbfe',gr:'#86a8c2'}},
+  {slug:'dastan-baqi-hai',img:'covers/dastan-baqi-hai.jpg',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
+   line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
+   syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. Stories about memory, inheritance and the words that outlive us.',
+   motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}}
 ];
 
 /* ---------- drawn fallback cover, used until a novel has its real cover in covers/ ---------- */
@@ -109,7 +109,7 @@ const ART={
   }
 };
 const cover=n=>{
-  if(n.img)return `<img src="${n.img}" alt="Cover of ${n.tr}" loading="lazy" width="600" height="800">`;
+  if(n.img)return `<img src="${n.img}" alt="Cover of ${n.tr}" width="600" height="800">`;
   const id='cv'+(++uid),p=n.p;
   return `<svg viewBox="0 25 300 400" role="img" aria-label="Cover of ${n.tr}" xmlns="http://www.w3.org/2000/svg">
   <defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.a}"/><stop offset="1" stop-color="${p.b}"/></linearGradient></defs>
