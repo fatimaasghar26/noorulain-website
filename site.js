@@ -2,13 +2,17 @@
 /* ---------- the five novels (synopses are placeholders until the author supplies her own) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
-  {slug:'dastan-baqi-hai',img:'covers/dastan-baqi-hai.jpg',read:'https://novelstudiopk.com/2026/03/21/novels/dastan-e-inkar-by-noorulain-complete-eid-special/#flipbook-df_19253/1/',tag:'Eid special',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
+  {slug:'dastan-baqi-hai',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
    line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
    syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
-   motif:'book',p:{a:'#f9e3df',b:'#e9b6b9',ink:'#7a3b4c',lt:'#fff7f4',gr:'#d99ea5'}},
+   motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
   {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar',
    line:'ایک انکار، جس نے سب کچھ بدل دیا۔',
    syn:'A single refusal, spoken at an unexpected moment, sets a household against itself. A story about the courage it takes to say no, and what it costs to keep saying it.',
+   motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
+  {slug:'dastan-e-inkaar-eid',read:'https://novelstudiopk.com/2026/03/21/novels/dastan-e-inkar-by-noorulain-complete-eid-special/#flipbook-df_19253/1/',tag:'Eid special',img:'covers/dastan-e-inkaar-eid.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar (Eid special)',
+   line:'عید کے موقع پر ایک خاص داستان۔',
+   syn:'The Eid special of Dastaan-e-Inkaar, published separately from the complete novel.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
   {slug:'humsafar-mere-jaisa',read:'https://novelstudiopk.com/2026/06/09/uncategorized/humsafar-mara-jasa-by-noor-ul-ain-complete/#flipbook-df_20116/1/',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mere Jaisa',
    line:'راستہ لمبا ہو تو ہمسفر کی قدر ہوتی ہے۔',
@@ -41,7 +45,7 @@ const ART={
     <rect y="394" width="300" height="56" fill="${p.gr}"/>
     <ellipse cx="150" cy="401" rx="120" ry="8" fill="${p.ink}" opacity=".18"/>
     <path d="M150 372C118 352 82 350 44 360V398C82 388 118 390 150 404Z" fill="#fffaf8"/>
-    <path d="M150 372C182 352 218 350 256 360V398C218 388 182 390 150 404Z" fill="#f5e2e0"/>
+    <path d="M150 372C182 352 218 350 256 360V398C218 388 182 390 150 404Z" fill="#e2efee"/>
     <path d="M150 372V404" stroke="${p.b}" stroke-width="1.5"/>
     <path d="M64 369C90 361 116 363 140 375M64 379C90 371 116 373 140 385M160 375C184 363 210 361 236 369M160 385C184 373 210 371 236 379" stroke="${p.b}" fill="none" opacity=".8"/>
     ${pages}`;
@@ -107,7 +111,7 @@ const cover=n=>{
   <path d="M118 118H140M160 118H182" stroke="${p.ink}" stroke-opacity=".4"/><circle cx="150" cy="118" r="2.5" fill="${p.ink}" opacity=".5"/>
   <text x="150" y="405" text-anchor="middle" direction="rtl" font-family="'Noto Nastaliq Urdu',serif" font-size="15" fill="${p.lt}">نورالعین</text></svg>`;
 };
-const bookCard=n=>`<a class="book" href="novel.html#${n.slug}"><span class="cover">${cover(n)}</span><span class="t-ur ur" lang="ur" dir="rtl">${n.ur}</span></a>`;
+const bookCard=n=>`<a class="book" href="novel.html#${n.slug}"><span class="cover">${cover(n)}</span><span class="t-ur ur" lang="ur" dir="rtl">${n.ur}</span>${n.tag?`<span class="t-tag">${n.tag}</span>`:''}</a>`;
 
 /* ---------- page wiring ---------- */
 const page=document.body.dataset.page;
@@ -124,7 +128,7 @@ const renderNovel=()=>{
     document.title='Novels · Noorulain';
     view.innerHTML=`<section class="band"><div class="wrap">
       <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:8px">The novels</h1>
-      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Five Urdu novels by Noorulain. Choose a cover to read more.</p>
+      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novels by Noorulain. Choose a cover to read more.</p>
       <div class="list">${NOVELS.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
         <p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>
@@ -132,7 +136,7 @@ const renderNovel=()=>{
       <p class="note" style="margin-top:28px">Synopses are placeholders.</p></div></section>`;
     return;
   }
-  const n=NOVELS[i],prev=NOVELS[(i+4)%5],next=NOVELS[(i+1)%5];
+  const L=NOVELS.length,n=NOVELS[i],prev=NOVELS[(i+L-1)%L],next=NOVELS[(i+1)%L];
   document.title=n.tr+' · Noorulain';
   view.innerHTML=`<section class="band detail-band" style="--tint:${n.p.b}"><div class="wrap">
     <div class="detail"><span class="cover">${cover(n)}</span>
@@ -140,8 +144,8 @@ const renderNovel=()=>{
       <p class="d-tr" style="margin-bottom:22px">${n.tr}</p>
       <p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>
       <p style="max-width:58ch">${n.syn}</p>
-      <ul class="meta"><li>Urdu</li><li>${n.form||'Novel'}</li>${n.tag?`<li>${n.tag}</li>`:''}<li>Book ${i+1} of ${NOVELS.length}</li></ul>
-      <div class="actions"><a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a></div>
+      <ul class="meta"><li>Urdu</li><li>${n.form||'Novel'}</li>${n.tag?`<li>${n.tag}</li>`:''}</ul>
+      <div class="actions">${n.read?`<a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a>`:`<a class="btn" href="${IG}">Ask on Instagram</a>`}</div>
       <p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p></div></div>
     <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
     <section class="band"><div class="wrap"><h2>More by Noorulain</h2>
