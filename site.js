@@ -2,7 +2,7 @@
 /* ---------- the five novels (synopses are placeholders until the author supplies her own) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
-  {slug:'dastan-baqi-hai',upcoming:true,tag:'Coming soon',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
+  {slug:'dastan-baqi-hai',upcoming:true,tag:'Coming soon',img:'covers/dastan-baqi-hai.jpg',form:'Short story collection',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
    line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
    syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
