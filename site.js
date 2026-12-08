@@ -4,9 +4,9 @@ const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
   {slug:'dastan-baqi-hai',upcoming:true,tag:'Coming soon',img:'covers/dastan-baqi-hai.jpg',form:'Short story collection',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
    line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
-   syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
+   syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. Stories about memory, inheritance and the words that outlive us.',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
-  {slug:'saaye-gawah-hain',upcoming:true,tag:'Coming soon',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
+  {slug:'saaye-gawah-hain',upcoming:true,form:'Novel',tag:'Coming soon',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
    line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[],syn:'',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
   {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastan e Inkar',
@@ -17,7 +17,7 @@ const NOVELS=[
   {slug:'dastan-e-inkaar-eid',read:'https://novelstudiopk.com/2026/03/21/novels/dastan-e-inkar-by-noorulain-complete-eid-special/#flipbook-df_19253/1/',tag:'Eid special',img:'covers/dastan-e-inkaar-eid.jpg',ur:'داستانِ انکار',tr:'Dastan e Inkar (Eid special)',
    line:'',
    about:["٢١ مارچ کا دن صرف عید کی خوشیوں کا دن ہی نہیں تھا، بلکہ اس دن ایک اور خاص خوشی بھی تھی۔ یہ دن ادھم کی سالگرہ کا دن تھا۔", "درحقیقت یہ دن صرف ادھم کے لیے ہی خاص نہیں تھا بلکہ اس کے لکھنے والی کے لیے بھی اتنا ہی اہم تھا، کیونکہ یہی وہ دن تھا جب ادھم کے کردار کو تخلیق کرنے والی بھی اس دنیا میں آئی تھی۔", "یوں ٢١ مارچ ایک ایسی تاریخ بن گئی جس میں عید کی خوشی، ادھم کی سالگرہ اور اس کے خالق کی سالگرہ، تینوں خوشیاں ایک ساتھ سمٹ آئی تھیں۔"],
-   syn:'The Eid special of Dastan e Inkar, published separately from the complete novel.',
+   syn:'The Eid special of Dastan e Inkar, published separately from the complete novelette.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
   {slug:'humsafar-mere-jaisa',read:'https://novelstudiopk.com/2026/06/09/uncategorized/humsafar-mara-jasa-by-noor-ul-ain-complete/#flipbook-df_20116/1/',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mery Jaisa',
    line:'',
@@ -29,7 +29,7 @@ const NOVELS=[
    about:["جب عقیدت، اندھی تقلید کی شکل اختیار کر لے اور حق و باطل کی سرحدیں دھندلا جائیں تو انسان گمراہی کی ایسی راہوں پر چل پڑتا ہے جہاں واپسی ناممکن محسوس ہوتی ہے۔ مگر اللہ کی رحمت ہمیشہ ایک دروازہ کھلا رکھتی ہے۔", "آخری نصیحت ایک فکر انگیز افسانہ ہے جو شرک، باطل عقائد اور حق کی تلاش کے گرد گھومتا ہے۔"],
    syn:'A few words of advice are left behind, and each time they are remembered over the years they mean something new. A tender novel about guidance, grief and growing up.',
    motif:'lamp',p:{a:'#fdeadb',b:'#f2c7a6',ink:'#6b3d29',lt:'#fff8f0',gr:'#e2a983'}},
-  {slug:'ab-ke-hum-bichhde',read:'https://novelstudiopk.com/2026/08/14/novels/ab-ka-hum-bichray-by-noor-ul-ain-complete-novelette/#flipbook-df_21163/1/',form:'Novelette',img:'covers/ab-ke-hum-bichhde.jpg',ur:'اب کے ہم بچھڑے',tr:'Ab Ka Hum Bichary',
+  {slug:'ab-ke-hum-bichhde',read:'https://novelstudiopk.com/2026/08/14/novels/ab-ka-hum-bichray-by-noor-ul-ain-complete-novelette/#flipbook-df_21163/1/',img:'covers/ab-ke-hum-bichhde.jpg',ur:'اب کے ہم بچھڑے',tr:'Ab Ka Hum Bichary',
    line:'',
    about:["باران اور لالین کی محبت صرف جذبات کی کہانی نہیں بلکہ قربانی، جدائی، انتقام اور وفاداری کا امتحان ہے۔ جائیداد کی لالچ، اغوا، جان لیوا تعاقب اور گولیوں کی بارش کے درمیان دونوں ہر آزمائش کا سامنا کرتے ہیں۔", "کیا ان کی محبت ہر سازش پر غالب آ سکے گی، یا قسمت انہیں ہمیشہ کے لیے جدا کر دے گی؟"],
    syn:'Some partings only look final in hindsight. A novel of distance, waiting and the people we carry with us long after we have let go.',
@@ -139,10 +139,10 @@ const view=document.getElementById('view');
 const renderNovel=()=>{
   const slug=location.hash.slice(1),i=NOVELS.findIndex(n=>n.slug===slug);
   if(i<0){
-    document.title='Novels · Noorulain';
+    document.title='Novelettes · Noorulain';
     view.innerHTML=`<section class="band"><div class="wrap">
-      <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:8px">The novels</h1>
-      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novels by Noorulain. Choose a cover to read more.</p>
+      <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:8px">Novelettes / Afsana</h1>
+      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novelettes and afsanay by Noorulain. Choose a cover to read more.</p>
       <div class="list">${NOVELS.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
         ${n.line?`<p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>`:''}
@@ -158,7 +158,7 @@ const renderNovel=()=>{
       <p class="d-tr" style="margin-bottom:22px">${n.tr}</p>
       ${n.line?`<p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>`:''}
       ${n.about?n.about.map(t=>`<p class="ur d-about" lang="ur" dir="rtl">${t}</p>`).join(''):`<p style="max-width:58ch">${n.syn}</p>`}
-      <ul class="meta"><li>Urdu</li><li>${n.form||'Novel'}</li>${n.status?`<li>${n.status}</li>`:''}${n.genre?`<li>${n.genre}</li>`:''}${n.tag?`<li>${n.tag}</li>`:''}</ul>
+      <ul class="meta"><li>Urdu</li><li>${n.form||'Novelette'}</li>${n.status?`<li>${n.status}</li>`:''}${n.genre?`<li>${n.genre}</li>`:''}${n.tag?`<li>${n.tag}</li>`:''}</ul>
       <div class="actions">${n.read?`<a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a>`:`<a class="btn" href="${IG}">Ask on Instagram</a>`}</div>
       ${n.about&&n.img?'':`<p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p>`}</div></div>
     <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
