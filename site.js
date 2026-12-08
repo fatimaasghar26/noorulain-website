@@ -139,10 +139,10 @@ const view=document.getElementById('view');
 const renderNovel=()=>{
   const slug=location.hash.slice(1),i=NOVELS.findIndex(n=>n.slug===slug);
   if(i<0){
-    document.title='Novelettes · Noorulain';
+    document.title='Novelettes · Noor-ul-Ain';
     view.innerHTML=`<section class="band"><div class="wrap">
       <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:8px">Novelettes / Afsana</h1>
-      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novelettes and afsanay by Noorulain. Choose a cover to read more.</p>
+      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novelettes and afsanay by Noor-ul-Ain. Choose a cover to read more.</p>
       <div class="list">${NOVELS.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
         ${n.line?`<p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>`:''}
@@ -151,7 +151,7 @@ const renderNovel=()=>{
     return;
   }
   const L=NOVELS.length,n=NOVELS[i],prev=NOVELS[(i+L-1)%L],next=NOVELS[(i+1)%L];
-  document.title=n.tr+' · Noorulain';
+  document.title=n.tr+' · Noor-ul-Ain';
   view.innerHTML=`<section class="band detail-band" style="--tint:${n.p.b}"><div class="wrap">
     <div class="detail"><span class="cover">${cover(n)}</span>
     <div><h1 class="ur d-ur" lang="ur" dir="rtl">${n.ur}</h1>
@@ -162,9 +162,42 @@ const renderNovel=()=>{
       <div class="actions">${n.read?`<a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a>`:`<a class="btn" href="${IG}">Ask on Instagram</a>`}</div>
       ${n.about&&n.img?'':`<p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p>`}</div></div>
     <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
-    <section class="band"><div class="wrap"><h2>More by Noorulain</h2>
+    <section class="band"><div class="wrap"><h2>More by Noor-ul-Ain</h2>
     <div class="others">${NOVELS.filter(o=>o!==n).map(bookCard).join('')}</div></div></section>`;
 };
 if(view){renderNovel();addEventListener('hashchange',()=>{renderNovel();scrollTo(0,0)})}
 
+
+/* ---------- tiny falling stars over every page ---------- */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const cv=document.createElement('canvas');cv.id='stars';cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  const cx=cv.getContext('2d');
+  let W=0,H=0,dpr=1,col='#5e97a8',tick=0,run=true;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const make=top=>({x:rnd(0,W),y:top?rnd(-H*.2,0):rnd(0,H),r:rnd(.6,1.8),v:rnd(.15,.55),dx:rnd(-.12,.12),
+    tw:rnd(0,6.28),ts:rnd(.02,.05),spark:Math.random()<.35,rot:rnd(0,6.28)});
+  let stars=[];
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(90,Math.max(30,W*H/16000)));
+    while(stars.length<n)stars.push(make(false));stars.length=n;};
+  const readCol=()=>{col=getComputedStyle(cv).color||col};
+  const sparkle=(s,a)=>{const r=s.r*2.6;cx.save();cx.translate(s.x,s.y);cx.rotate(s.rot);cx.globalAlpha=a;cx.beginPath();
+    for(let i=0;i<4;i++){cx.rotate(Math.PI/2);cx.lineTo(0,-r);cx.quadraticCurveTo(0,0,r*.28,-r*.28)}cx.closePath();cx.fill();cx.restore()};
+  const frame=()=>{
+    if(!run)return;
+    if(tick++%90===0)readCol();
+    cx.clearRect(0,0,W,H);cx.fillStyle=col;
+    for(const s of stars){
+      s.y+=s.v;s.x+=s.dx;s.tw+=s.ts;s.rot+=.004;
+      if(s.y>H+6||s.x<-6||s.x>W+6)Object.assign(s,make(true));
+      const a=.35+.45*(.5+.5*Math.sin(s.tw));
+      if(s.spark)sparkle(s,a);else{cx.globalAlpha=a;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+    }
+    cx.globalAlpha=1;requestAnimationFrame(frame);
+  };
+  size();readCol();addEventListener('resize',size);
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(frame)});
+  requestAnimationFrame(frame);
+}
 }
