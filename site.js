@@ -131,9 +131,7 @@ if(shelf)shelf.innerHTML=NOVELS.filter(n=>!n.upcoming).map(bookCard).join('');
 const upc=document.getElementById('upc');
 if(upc){
   const soon=NOVELS.filter(n=>n.upcoming);
-  upc.innerHTML=soon.map(n=>`<a class="upc-card" href="novel.html#${n.slug}"><span class="cover">${cover(n)}</span>
-    <div><span class="pill">Coming soon</span><p class="ur upc-t" lang="ur" dir="rtl">${n.ur}</p>
-    <p class="muted">Follow @noorulain_nn on Instagram for the release date.</p></div></a>`).join('');
+  upc.innerHTML=soon.map(bookCard).join('');
   if(!soon.length)upc.closest('section').hidden=true;
 }
 
