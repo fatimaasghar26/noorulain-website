@@ -175,8 +175,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const cx=cv.getContext('2d');
   let W=0,H=0,dpr=1,col='#5e97a8',tick=0,run=true;
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  const make=top=>({x:rnd(0,W),y:top?rnd(-H*.2,0):rnd(0,H),r:rnd(.6,1.8),v:rnd(.15,.55),dx:rnd(-.12,.12),
-    tw:rnd(0,6.28),ts:rnd(.02,.05),spark:Math.random()<.35,rot:rnd(0,6.28)});
+  const make=top=>({x:rnd(0,W),y:top?rnd(-H*.2,0):rnd(0,H),r:rnd(.6,1.8),v:rnd(.05,.18),dx:rnd(-.04,.04),
+    tw:rnd(0,6.28),ts:rnd(.01,.025),spark:Math.random()<.35,rot:rnd(0,6.28)});
   let stars=[];
   const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     const n=Math.round(Math.min(90,Math.max(30,W*H/16000)));
@@ -189,7 +189,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     if(tick++%90===0)readCol();
     cx.clearRect(0,0,W,H);cx.fillStyle=col;
     for(const s of stars){
-      s.y+=s.v;s.x+=s.dx;s.tw+=s.ts;s.rot+=.004;
+      s.y+=s.v;s.x+=s.dx;s.tw+=s.ts;s.rot+=.0015;
       if(s.y>H+6||s.x<-6||s.x>W+6)Object.assign(s,make(true));
       const a=.35+.45*(.5+.5*Math.sin(s.tw));
       if(s.spark)sparkle(s,a);else{cx.globalAlpha=a;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
