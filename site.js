@@ -6,6 +6,9 @@ const NOVELS=[
    line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
    syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
+  {slug:'saaye-gawah-hain',upcoming:true,tag:'Coming soon',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
+   line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[],syn:'',
+   motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
   {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastan e Inkar',
    line:'کچھ کہانیاں محبت سے شروع ہوتی ہیں، اور انا پر ختم ہو جاتی ہیں۔',status:'Complete',genre:'Romantic tragedy, family drama',
    about:["داستانِ انکار ایک ایسے دل کی کہانی ہے جس نے محبت کو محسوس تو کیا، مگر قبول نہ کر سکا۔", "یہ وہ سفر ہے جہاں جذبات سچے تھے، مگر فیصلے غلط۔ جہاں خاموشی چیخوں سے زیادہ گونجتی رہی، اور ایک لفظ “نہیں” نے برسوں کی چاہت کو راکھ کر دیا۔", "یہ صرف دو دلوں کی جدائی نہیں، بلکہ ایک خاندان کے بکھرنے، رشتوں کے ٹوٹنے، اور دیر سے ہونے والے احساس کی داستان ہے۔", "یہاں سوال صرف محبت کا نہیں، یہاں سوال ہے: کیا غرور کی قیمت ہمیشہ پچھتاوا ہی ہوتی ہے؟"],
@@ -145,7 +148,7 @@ const renderNovel=()=>{
       <div class="list">${NOVELS.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
         ${n.line?`<p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>`:''}
-        ${n.about?`<p class="ur d-about" lang="ur" dir="rtl">${n.about[0]}</p>`:`<p style="max-width:60ch">${n.syn}</p>`}<span class="more-link">Read more</span></div></a>`).join('')}</div>
+        ${n.about?(n.about.length?`<p class="ur d-about" lang="ur" dir="rtl">${n.about[0]}</p>`:''):`<p style="max-width:60ch">${n.syn}</p>`}<span class="more-link">Read more</span></div></a>`).join('')}</div>
       <p class="note" style="margin-top:28px">English synopses are placeholders.</p></div></section>`;
     return;
   }
