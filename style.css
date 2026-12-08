@@ -57,7 +57,7 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .name{font-size:clamp(60px,10vw,128px);font-weight:400;font-style:italic;line-height:1}
 .name-ur{font-size:clamp(34px,5.4vw,62px);color:var(--accent);margin:0;line-height:1.9}
 .lede{max-width:46ch;font-size:19px;color:var(--soft);margin:14px 0 0}
-.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.4vw,34px);margin-top:clamp(30px,4vw,52px)}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.4vw,34px);margin-top:clamp(16px,2vw,28px)}
 .book{display:block;text-decoration:none;text-align:center}
 .book:nth-child(even) .cover{transform:translateY(18px)}
 .book:hover .cover,.book:focus-visible .cover{transform:translateY(-10px) rotate(-1deg)}
