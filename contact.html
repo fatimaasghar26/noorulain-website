@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Noorulain</title>
+<meta name="claude:search" content="The contact page of an Urdu author's website: a calm form for name, email, topic and message, with a side panel for publishing and reader enquiries. Soft pastel, minimal styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="en">Noorulain</span><span class="ur" lang="ur" dir="rtl">نورالعین</span></a>
+  <nav aria-label="Main"><a href="index.html" data-nav="home">Home</a><a href="novel.html" data-nav="novels">Novels</a><a href="contact.html" data-nav="contact">Contact</a></nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:8px">Contact</h1>
+  <p class="muted" style="max-width:52ch;margin-bottom:clamp(28px,4vw,48px)">Letters from readers are always welcome, in Urdu or English.</p>
+  <div class="contact">
+    <div class="formcard">
+      <form id="cform" novalidate>
+        <div class="two">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="about">About</label>
+          <select id="about" name="about"><option value="general">A general message</option></select></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" dir="auto"></textarea></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+      <div class="done" id="done" role="status">
+        <h3 style="font-size:30px;margin-bottom:8px">Thank you, <span id="who"></span>.</h3>
+        <p>Your message is ready. This draft of the site does not send email yet; connect the form to a mail service before launch.</p>
+        <button class="btn ghost" type="button" id="again">Write another</button>
+      </div>
+    </div>
+    <aside class="aside">
+      <div class="box"><h3>Publishing &amp; interviews</h3><p>For rights, translations, events and press, use the form and choose a topic.</p></div>
+      <div class="box" style="background:var(--lav)"><h3>Email</h3><p class="nowrap">noorulain@example.com</p><p class="note" style="margin-top:6px">Placeholder address.</p></div>
+      <p class="ur" lang="ur" dir="rtl" style="font-size:22px;margin:0;color:var(--accent);text-align:left">آپ کے خط کا انتظار رہے گا۔</p>
+    </aside>
+  </div>
+</div></main>
+
+<footer class="foot"><div class="wrap">
+  <span>© <span class="year">2026</span> Noorulain. All rights reserved.</span>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="novel.html">Novels</a><a href="contact.html">Contact</a></nav>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
