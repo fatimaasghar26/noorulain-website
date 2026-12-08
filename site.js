@@ -1,29 +1,30 @@
 {
 /* ---------- the five novels (synopses are placeholders until the author supplies her own) ---------- */
+const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
   {slug:'dastan-baqi-hai',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
    line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
    syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
    motif:'book',p:{a:'#f9e3df',b:'#e9b6b9',ink:'#7a3b4c',lt:'#fff7f4',gr:'#d99ea5'}},
-  {slug:'dastan-e-inkaar',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar',
+  {slug:'dastan-e-inkaar',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar',
    line:'ایک انکار، جس نے سب کچھ بدل دیا۔',
    syn:'A single refusal, spoken at an unexpected moment, sets a household against itself. A story about the courage it takes to say no, and what it costs to keep saying it.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
-  {slug:'humsafar-mere-jaisa',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mere Jaisa',
+  {slug:'humsafar-mere-jaisa',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mere Jaisa',
    line:'راستہ لمبا ہو تو ہمسفر کی قدر ہوتی ہے۔',
    syn:'Two people share a long road and slowly find that the one beside them mirrors more than they expected. A novel about companionship, chance and choosing whom to walk with.',
    motif:'hills',p:{a:'#f1f5ea',b:'#d2dfc9',ink:'#3c5440',lt:'#f8fbf3',gr:'#8fac88'}},
-  {slug:'aakhri-naseehat',ur:'آخری نصیحت',tr:'Aakhri Naseehat',
+  {slug:'aakhri-naseehat',img:'covers/aakhri-naseehat.jpg',ur:'آخری نصیحت',tr:'Aakhri Naseehat',
    line:'آخر میں کہی گئی بات سب سے دیر تک یاد رہتی ہے۔',
    syn:'A few words of advice are left behind, and each time they are remembered over the years they mean something new. A tender novel about guidance, grief and growing up.',
    motif:'lamp',p:{a:'#fdeadb',b:'#f2c7a6',ink:'#6b3d29',lt:'#fff8f0',gr:'#e2a983'}},
-  {slug:'ab-ke-hum-bichhde',ur:'اب کے ہم بچھڑے',tr:'Ab Ke Hum Bichhde',
+  {slug:'ab-ke-hum-bichhde',img:'covers/ab-ke-hum-bichhde.jpg',ur:'اب کے ہم بچھڑے',tr:'Ab Ke Hum Bichhde',
    line:'جدائی بھی اپنی ایک کہانی لکھتی ہے۔',
    syn:'Some partings only look final in hindsight. A novel of distance, waiting and the people we carry with us long after we have let go.',
    motif:'boats',p:{a:'#e5eff6',b:'#bdd3e3',ink:'#2d475f',lt:'#f6fbfe',gr:'#86a8c2'}}
 ];
 
-/* ---------- cover art: soft shapes only, no people ---------- */
+/* ---------- drawn fallback cover, used until a novel has its real cover in covers/ ---------- */
 let uid=0;
 const boat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">
   <ellipse cx="0" cy="17" rx="44" ry="4" fill="#5f87a6" opacity=".35"/>
@@ -96,14 +97,15 @@ const ART={
   }
 };
 const cover=n=>{
+  if(n.img)return `<img src="${n.img}" alt="Cover of ${n.tr}" loading="lazy" width="600" height="800">`;
   const id='cv'+(++uid),p=n.p;
-  return `<svg viewBox="0 0 300 450" role="img" aria-label="Cover of ${n.tr}" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="0 25 300 400" role="img" aria-label="Cover of ${n.tr}" xmlns="http://www.w3.org/2000/svg">
   <defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.a}"/><stop offset="1" stop-color="${p.b}"/></linearGradient></defs>
   <rect width="300" height="450" fill="url(#${id}g)"/>${ART[n.motif](p,id)}
-  <rect x="12" y="12" width="276" height="426" rx="2" fill="none" stroke="${p.lt}" stroke-opacity=".8"/>
+  <rect x="12" y="37" width="276" height="376" rx="2" fill="none" stroke="${p.lt}" stroke-opacity=".8"/>
   <text x="150" y="88" text-anchor="middle" direction="rtl" font-family="'Noto Nastaliq Urdu',serif" font-size="29" fill="${p.ink}">${n.ur}</text>
   <path d="M118 118H140M160 118H182" stroke="${p.ink}" stroke-opacity=".4"/><circle cx="150" cy="118" r="2.5" fill="${p.ink}" opacity=".5"/>
-  <text x="150" y="428" text-anchor="middle" direction="rtl" font-family="'Noto Nastaliq Urdu',serif" font-size="15" fill="${p.lt}">نورالعین</text></svg>`;
+  <text x="150" y="405" text-anchor="middle" direction="rtl" font-family="'Noto Nastaliq Urdu',serif" font-size="15" fill="${p.lt}">نورالعین</text></svg>`;
 };
 const bookCard=n=>`<a class="book" href="novel.html#${n.slug}"><span class="cover">${cover(n)}</span><span class="t-ur ur" lang="ur" dir="rtl">${n.ur}</span></a>`;
 
@@ -127,7 +129,7 @@ const renderNovel=()=>{
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
         <p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>
         <p style="max-width:60ch">${n.syn}</p><span class="more-link">Read more</span></div></a>`).join('')}</div>
-      <p class="note" style="margin-top:28px">Covers and synopses are placeholders.</p></div></section>`;
+      <p class="note" style="margin-top:28px">Synopses are placeholders.</p></div></section>`;
     return;
   }
   const n=NOVELS[i],prev=NOVELS[(i+4)%5],next=NOVELS[(i+1)%5];
@@ -139,30 +141,12 @@ const renderNovel=()=>{
       <p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>
       <p style="max-width:58ch">${n.syn}</p>
       <ul class="meta"><li>Urdu</li><li>Novel</li><li>Book ${i+1} of ${NOVELS.length}</li></ul>
-      <div class="actions"><a class="btn" href="contact.html#${n.slug}">Ask about this book</a><a class="btn ghost" href="novel.html">All novels</a></div>
-      <p class="note" style="margin-top:18px">Cover and synopsis are placeholders.</p></div></div>
+      <div class="actions"><a class="btn" href="${IG}">Ask on Instagram</a><a class="btn ghost" href="novel.html">All novels</a></div>
+      <p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p></div></div>
     <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
     <section class="band"><div class="wrap"><h2>More by Noorulain</h2>
     <div class="others">${NOVELS.filter(o=>o!==n).map(bookCard).join('')}</div></div></section>`;
 };
 if(view){renderNovel();addEventListener('hashchange',()=>{renderNovel();scrollTo(0,0)})}
 
-const form=document.getElementById('cform');
-if(form){
-  const sel=document.getElementById('about');
-  sel.insertAdjacentHTML('beforeend',NOVELS.map(n=>`<option value="${n.slug}">${n.ur}</option>`).join(''));
-  const pick=()=>{const s=location.hash.slice(1);if(NOVELS.some(n=>n.slug===s))sel.value=s};
-  pick();addEventListener('hashchange',pick);
-  const err=document.getElementById('err'),done=document.getElementById('done');
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const d=Object.fromEntries(new FormData(form));
-    if(!d.name.trim()||!d.message.trim()){err.textContent='Please add your name and a message.';return}
-    if(!/^\S+@\S+\.\S+$/.test(d.email)){err.textContent='Please check your email address.';return}
-    err.textContent='';
-    document.getElementById('who').textContent=d.name.trim().split(' ')[0];
-    form.hidden=true;done.classList.add('on');
-  });
-  document.getElementById('again').addEventListener('click',()=>{form.reset();pick();form.hidden=false;done.classList.remove('on')});
-}
 }
