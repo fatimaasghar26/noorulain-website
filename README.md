@@ -6,5 +6,5 @@ Plain static files, no build step. Open `index.html` or serve the folder with an
 
 - Novel list, taglines and synopses: top of `site.js`
 - Covers are generated as SVG in `site.js`
-- Real covers live in `covers/`; a novel without an `img` gets a drawn cover. `dastan-e-inkaar-night.jpg` is an alternate cover, unused for now.
+- Real covers live in `covers/`; a novel without an `img` gets a drawn cover. Each novel links to its full text on Novel Studio.
 - Contact is through Instagram: @noorulain_nn

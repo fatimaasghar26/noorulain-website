@@ -1,20 +1,20 @@
 /* VOICE tender, literary, quiet: a writer's own small press
-   IDEA a soft paper catalogue: five covers resting on a shelf
-   PICTURE generated covers (moon and book, arches, hills, lamp, paper boats) fanned on a blush field
-   COLOUR warm white ground, plum ink, dusty rose accent; rose / lavender / sage / peach / mist per novel
+   IDEA a soft catalogue: the novels' covers resting on a shelf
+   PICTURE the real covers lined up on a mint field
+   COLOUR navy #151c2c, slate #2e4c62, teal #5e97a8, mint #cfe9e3 (the author's palette)
    TYPE Cormorant Garamond + Jost for English; Noto Nastaliq Urdu for every Urdu word
    LAYOUT name across the top, shelf full width beneath; phone: the shelf scrolls sideways */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fdfaf8,#1b171c);
-  --ink:light-dark(#2e2630,#f2eaef);
-  --soft:light-dark(#6c6170,#bcb0b9);
-  --line:light-dark(#ebe1e0,#3a3139);
-  --edge:light-dark(#d9cccc,#4a4049);
-  --card:light-dark(#ffffff,#241e25);
-  --blush:light-dark(#f7e8e5,#2a2128);
-  --lav:light-dark(#eeeaf6,#24202c);
-  --sage:light-dark(#e8efe4,#1e2520);
-  --accent:light-dark(#a85a73,#e6a7ba)}
+  --bg:light-dark(#fbfdfc,#111827);
+  --ink:light-dark(#151c2c,#e6f3f0);
+  --soft:light-dark(#4b6273,#a9c2c9);
+  --line:light-dark(#dce9e6,#26354a);
+  --edge:light-dark(#b8d0cc,#34495f);
+  --card:light-dark(#ffffff,#172133);
+  --blush:light-dark(#cfe9e3,#1a2a3d);
+  --lav:light-dark(#e4f2ef,#18263a);
+  --sage:light-dark(#151c2c,#2e4c62);
+  --accent:light-dark(#2f6f82,#8cc5d2)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,13 +42,13 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:400 16px 'Jost',sans-serif;border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 
 /* covers */
-.cover{position:relative;display:block;aspect-ratio:3/4;background:var(--blush);border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:0 1px 1px rgba(60,30,50,.06),0 18px 30px -20px rgba(60,30,50,.55);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.cover::after{content:'';position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(40,20,30,.16),rgba(255,255,255,.22) 55%,transparent)}
+.cover{position:relative;display:block;aspect-ratio:3/4;background:var(--blush);border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:0 1px 1px rgba(21,28,44,.06),0 18px 30px -20px rgba(21,28,44,.55);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cover::after{content:'';position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(21,28,44,.16),rgba(255,255,255,.22) 55%,transparent)}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* home hero */
@@ -67,16 +67,18 @@ nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
 
 /* about + cta */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
-.portrait{position:relative;margin:0;max-width:440px;width:100%;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--lav);box-shadow:0 22px 40px -28px rgba(60,30,50,.6)}
+.portrait{position:relative;margin:0;max-width:440px;width:100%;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--lav);box-shadow:0 22px 40px -28px rgba(21,28,44,.6)}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover}
-.portrait figcaption{position:absolute;inset:auto 0 0 0;padding:40px 24px 8px;text-align:center;font-size:clamp(26px,3vw,36px);color:#fff;background:linear-gradient(transparent,rgba(20,14,22,.7))}
+.portrait figcaption{position:absolute;inset:auto 0 0 0;padding:40px 24px 8px;text-align:center;font-size:clamp(26px,3vw,36px);color:#fff;background:linear-gradient(transparent,rgba(21,28,44,.7))}
 h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:18px}
 .muted{color:var(--soft)}
 .note{font-size:14px;color:var(--soft)}
-.cta{background:var(--sage)}
+.cta{background:var(--sage);color:#e6f3f0}
+.cta .btn{background:#cfe9e3;border-color:#cfe9e3;color:#151c2c}
+.cta .btn:hover{background:#5e97a8;border-color:#5e97a8;color:#fff}
 .cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
 .cta h2{margin:0}
-.cta p{margin:6px 0 0;color:var(--soft)}
+.cta p{margin:6px 0 0;color:#a9c8ce}
 
 /* novel list */
 .list{display:grid}
@@ -89,7 +91,7 @@ h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:18px}
 .more-link{font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
 
 /* novel detail */
-.detail-band{background:light-dark(color-mix(in srgb,var(--tint) 40%,#fdfaf8),color-mix(in srgb,var(--tint) 12%,#1b171c))}
+.detail-band{background:var(--lav)}
 .detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,84px);align-items:center}
 .detail .cover{max-width:420px;width:100%}
 .d-ur{font-size:clamp(40px,6vw,70px);margin:0;text-align:left;line-height:1.9}

@@ -2,23 +2,23 @@
 /* ---------- the five novels (synopses are placeholders until the author supplies her own) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
-  {slug:'dastan-baqi-hai',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
+  {slug:'dastan-baqi-hai',img:'covers/dastan-baqi-hai.jpg',read:'https://novelstudiopk.com/2026/03/21/novels/dastan-e-inkar-by-noorulain-complete-eid-special/#flipbook-df_19253/1/',tag:'Eid special',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
    line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
    syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. A novel about memory, inheritance and the words that outlive us.',
    motif:'book',p:{a:'#f9e3df',b:'#e9b6b9',ink:'#7a3b4c',lt:'#fff7f4',gr:'#d99ea5'}},
-  {slug:'dastan-e-inkaar',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar',
+  {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastaan-e-Inkaar',
    line:'ایک انکار، جس نے سب کچھ بدل دیا۔',
    syn:'A single refusal, spoken at an unexpected moment, sets a household against itself. A story about the courage it takes to say no, and what it costs to keep saying it.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
-  {slug:'humsafar-mere-jaisa',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mere Jaisa',
+  {slug:'humsafar-mere-jaisa',read:'https://novelstudiopk.com/2026/06/09/uncategorized/humsafar-mara-jasa-by-noor-ul-ain-complete/#flipbook-df_20116/1/',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mere Jaisa',
    line:'راستہ لمبا ہو تو ہمسفر کی قدر ہوتی ہے۔',
    syn:'Two people share a long road and slowly find that the one beside them mirrors more than they expected. A novel about companionship, chance and choosing whom to walk with.',
    motif:'hills',p:{a:'#f1f5ea',b:'#d2dfc9',ink:'#3c5440',lt:'#f8fbf3',gr:'#8fac88'}},
-  {slug:'aakhri-naseehat',img:'covers/aakhri-naseehat.jpg',ur:'آخری نصیحت',tr:'Aakhri Naseehat',
+  {slug:'aakhri-naseehat',read:'https://novelstudiopk.com/2026/08/06/novels/akhri-nasihat-by-noor-ul-ain-complete/#flipbook-df_21122/1/',img:'covers/aakhri-naseehat.jpg',ur:'آخری نصیحت',tr:'Aakhri Naseehat',
    line:'آخر میں کہی گئی بات سب سے دیر تک یاد رہتی ہے۔',
    syn:'A few words of advice are left behind, and each time they are remembered over the years they mean something new. A tender novel about guidance, grief and growing up.',
    motif:'lamp',p:{a:'#fdeadb',b:'#f2c7a6',ink:'#6b3d29',lt:'#fff8f0',gr:'#e2a983'}},
-  {slug:'ab-ke-hum-bichhde',img:'covers/ab-ke-hum-bichhde.jpg',ur:'اب کے ہم بچھڑے',tr:'Ab Ke Hum Bichhde',
+  {slug:'ab-ke-hum-bichhde',read:'https://novelstudiopk.com/2026/08/14/novels/ab-ka-hum-bichray-by-noor-ul-ain-complete-novelette/#flipbook-df_21163/1/',form:'Novelette',img:'covers/ab-ke-hum-bichhde.jpg',ur:'اب کے ہم بچھڑے',tr:'Ab Ke Hum Bichhde',
    line:'جدائی بھی اپنی ایک کہانی لکھتی ہے۔',
    syn:'Some partings only look final in hindsight. A novel of distance, waiting and the people we carry with us long after we have let go.',
    motif:'boats',p:{a:'#e5eff6',b:'#bdd3e3',ink:'#2d475f',lt:'#f6fbfe',gr:'#86a8c2'}}
@@ -140,8 +140,8 @@ const renderNovel=()=>{
       <p class="d-tr" style="margin-bottom:22px">${n.tr}</p>
       <p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>
       <p style="max-width:58ch">${n.syn}</p>
-      <ul class="meta"><li>Urdu</li><li>Novel</li><li>Book ${i+1} of ${NOVELS.length}</li></ul>
-      <div class="actions"><a class="btn" href="${IG}">Ask on Instagram</a><a class="btn ghost" href="novel.html">All novels</a></div>
+      <ul class="meta"><li>Urdu</li><li>${n.form||'Novel'}</li>${n.tag?`<li>${n.tag}</li>`:''}<li>Book ${i+1} of ${NOVELS.length}</li></ul>
+      <div class="actions"><a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a></div>
       <p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p></div></div>
     <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
     <section class="band"><div class="wrap"><h2>More by Noorulain</h2>
