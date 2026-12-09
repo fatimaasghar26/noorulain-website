@@ -1,6 +1,9 @@
 {
 /* ---------- the books: kind 'novel' lists on novels.html, everything else on novel.html (novelettes) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
+/* Episodes come from a Google Sheet the writer fills in (columns: Novel, Episode, Title, Link), published as CSV. */
+const EPISODES_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQH44K_EothmhUdIap6tI2fEaQidHtDZlhLzEcNgD5gXmnPn4lvN_UPgh-bP4jB0X4YO3JVDV9nybIz/pub?output=csv';
+let EPS={};
 const NOVELS=[
   {slug:'saaye-gawah-hain',kind:'novel',upcoming:true,form:'Novel',tag:'Upcoming',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
    line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[]},
@@ -72,10 +75,48 @@ const renderNovel=()=>{
       <div class="actions">${n.read?`<a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a>`:`<a class="btn" href="${IG}">Ask on Instagram</a>`}</div>
       </div></div>
     ${L>1?`<div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div>`:''}</div></section>
+    ${episodesHTML(n)}
     <section class="band"><div class="wrap"><h2>More by Noor-ul-Ain</h2>
     <div class="others">${NOVELS.filter(o=>o!==n).map(bookCard).join('')}</div></div></section>`;
 };
 if(view){renderNovel();addEventListener('hashchange',()=>{renderNovel();scrollTo(0,0)})}
+
+/* ---------- episodes from the Google Sheet ---------- */
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseCSV(t){const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+const norm=v=>String(v||'').normalize('NFC').replace(/[\u064B-\u065F\u0670\u200c\u200d]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
+function bookFor(name){const k=norm(name);if(!k)return null;
+  const eid=/eid|عید/.test(k);
+  return NOVELS.find(b=>{const keys=[b.slug.replace(/-/g,' '),norm(b.tr),norm(b.ur)];
+    if(b.slug==='dastan-e-inkaar-eid')return eid&&keys.some(x=>k.includes(norm(b.ur))||k.includes('inkar')||k.includes('inkaar'));
+    if(b.slug==='dastan-e-inkaar'&&eid)return false;
+    return keys.includes(k)})||null}
+function episodesHTML(n){const list=EPS[n.slug];if(!list||!list.length)return '';
+  return `<section class="band eps"><div class="wrap"><h2>Episodes</h2><ol class="eplist">${list.map(e=>`<li><a href="${esc(e.link)}" target="_blank" rel="noopener">
+    <span class="ep-n">Episode ${esc(e.no)}</span>${e.title?`<span class="ep-t ur" lang="ur" dir="auto">${esc(e.title)}</span>`:'<span class="ep-t"></span>'}<span class="ep-go">Read →</span></a></li>`).join('')}</ol></div></section>`}
+if(view&&EPISODES_CSV){
+  fetch(EPISODES_CSV).then(r=>r.ok?r.text():'').then(t=>{
+    const rows=parseCSV(t).filter(r=>r.some(c=>c.trim()));if(!rows.length)return;
+    const head=rows[0].map(h=>h.trim().toLowerCase());
+    const col=(re,d)=>{const i=head.findIndex(h=>re.test(h));return i<0?d:i};
+    const hasHead=head.some(h=>/novel|book|episode|link|title/.test(h));
+    const cN=col(/^(novel|book|ناول)/,0),cE=col(/^(episode|ep|قسط|no|number)/,1),cT=col(/^(title|عنوان)/,2),cL=col(/^(link|url|لنک)/,3);
+    const out={};
+    for(const r of hasHead?rows.slice(1):rows){
+      const b=bookFor(r[cN]),link=(r[cL]||'').trim(),no=parseFloat(String(r[cE]||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+      if(!b||!/^https?:\/\//i.test(link)||!isFinite(no))continue;
+      (out[b.slug]=out[b.slug]||[]).push({no,title:(r[cT]||'').trim(),link});
+    }
+    for(const k in out)out[k].sort((a,b)=>b.no-a.no);
+    EPS=out;renderNovel();
+  }).catch(()=>{});
+}
 
 
 /* ---------- tiny falling stars over every page ---------- */
