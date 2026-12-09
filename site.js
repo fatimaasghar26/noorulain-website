@@ -1,38 +1,32 @@
 {
-/* ---------- the five novels (synopses are placeholders until the author supplies her own) ---------- */
+/* ---------- the books: kind 'novel' lists on novels.html, everything else on novel.html (novelettes) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
-  {slug:'saaye-gawah-hain',upcoming:true,form:'Novel',tag:'Ongoing',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
-   line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[],syn:'',
+  {slug:'saaye-gawah-hain',kind:'novel',upcoming:true,form:'Novel',tag:'Ongoing',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
+   line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[],
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}},
   {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastan e Inkar',
    line:'کچھ کہانیاں محبت سے شروع ہوتی ہیں، اور انا پر ختم ہو جاتی ہیں۔',status:'Complete',genre:'Romantic tragedy, family drama',
    about:["داستانِ انکار ایک ایسے دل کی کہانی ہے جس نے محبت کو محسوس تو کیا، مگر قبول نہ کر سکا۔", "یہ وہ سفر ہے جہاں جذبات سچے تھے، مگر فیصلے غلط۔ جہاں خاموشی چیخوں سے زیادہ گونجتی رہی، اور ایک لفظ “نہیں” نے برسوں کی چاہت کو راکھ کر دیا۔", "یہ صرف دو دلوں کی جدائی نہیں، بلکہ ایک خاندان کے بکھرنے، رشتوں کے ٹوٹنے، اور دیر سے ہونے والے احساس کی داستان ہے۔", "یہاں سوال صرف محبت کا نہیں، یہاں سوال ہے: کیا غرور کی قیمت ہمیشہ پچھتاوا ہی ہوتی ہے؟"],
-   syn:'A single refusal, spoken at an unexpected moment, sets a household against itself. A story about the courage it takes to say no, and what it costs to keep saying it.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
   {slug:'dastan-e-inkaar-eid',read:'https://novelstudiopk.com/2026/03/21/novels/dastan-e-inkar-by-noorulain-complete-eid-special/#flipbook-df_19253/1/',tag:'Eid special',img:'covers/dastan-e-inkaar-eid.jpg',ur:'داستانِ انکار',tr:'Dastan e Inkar (Eid special)',
    line:'',
    about:["٢١ مارچ کا دن صرف عید کی خوشیوں کا دن ہی نہیں تھا، بلکہ اس دن ایک اور خاص خوشی بھی تھی۔ یہ دن ادھم کی سالگرہ کا دن تھا۔", "درحقیقت یہ دن صرف ادھم کے لیے ہی خاص نہیں تھا بلکہ اس کے لکھنے والی کے لیے بھی اتنا ہی اہم تھا، کیونکہ یہی وہ دن تھا جب ادھم کے کردار کو تخلیق کرنے والی بھی اس دنیا میں آئی تھی۔", "یوں ٢١ مارچ ایک ایسی تاریخ بن گئی جس میں عید کی خوشی، ادھم کی سالگرہ اور اس کے خالق کی سالگرہ، تینوں خوشیاں ایک ساتھ سمٹ آئی تھیں۔"],
-   syn:'The Eid special of Dastan e Inkar, published separately from the complete novelette.',
    motif:'arch',p:{a:'#efeaf8',b:'#cbc0e6',ink:'#463b6b',lt:'#fbf9ff',gr:'#a99bd2'}},
   {slug:'humsafar-mere-jaisa',read:'https://novelstudiopk.com/2026/06/09/uncategorized/humsafar-mara-jasa-by-noor-ul-ain-complete/#flipbook-df_20116/1/',img:'covers/humsafar-mere-jaisa.jpg',ur:'ہمسفر میرے جیسا',tr:'Humsafar Mery Jaisa',
    line:'',
    about:["یہ کہانی ہے خازم اور امیدِ بہار کی، دو ایسے لوگوں کی جو محبت، وفاداری اور قربانی کی نئی تعریف لکھتے ہیں۔ ایک طرف برسوں پرانی رنجشیں، انا اور خاندان کی ضد، اور دوسری طرف ایک ایسی محبت جو ہر آزمائش کے باوجود اپنے وجود پر قائم رہتی ہے۔", "خازم نے اپنی محبت کے لیے سب کچھ چھوڑ دیا، مگر قسمت نے اس سے اس کی سب سے قیمتی چیز ہی چھین لی۔ امیدِ بہار، جو اس کی زندگی کی روشنی تھی، ایک ایسے حادثے کا شکار ہوئی جس نے سب کچھ بدل کر رکھ دیا۔", "کیا محبت واقعی ہر زخم بھر دیتی ہے؟"],
-   syn:'Two people share a long road and slowly find that the one beside them mirrors more than they expected. A novel about companionship, chance and choosing whom to walk with.',
    motif:'hills',p:{a:'#f1f5ea',b:'#d2dfc9',ink:'#3c5440',lt:'#f8fbf3',gr:'#8fac88'}},
   {slug:'aakhri-naseehat',read:'https://novelstudiopk.com/2026/08/06/novels/akhri-nasihat-by-noor-ul-ain-complete/#flipbook-df_21122/1/',img:'covers/aakhri-naseehat.jpg',ur:'آخری نصیحت',tr:'Akhri Nashiyat',
    line:'',genre:'Islamic moral story, religious fiction',
    about:["جب عقیدت، اندھی تقلید کی شکل اختیار کر لے اور حق و باطل کی سرحدیں دھندلا جائیں تو انسان گمراہی کی ایسی راہوں پر چل پڑتا ہے جہاں واپسی ناممکن محسوس ہوتی ہے۔ مگر اللہ کی رحمت ہمیشہ ایک دروازہ کھلا رکھتی ہے۔", "آخری نصیحت ایک فکر انگیز افسانہ ہے جو شرک، باطل عقائد اور حق کی تلاش کے گرد گھومتا ہے۔"],
-   syn:'A few words of advice are left behind, and each time they are remembered over the years they mean something new. A tender novel about guidance, grief and growing up.',
    motif:'lamp',p:{a:'#fdeadb',b:'#f2c7a6',ink:'#6b3d29',lt:'#fff8f0',gr:'#e2a983'}},
   {slug:'ab-ke-hum-bichhde',read:'https://novelstudiopk.com/2026/08/14/novels/ab-ka-hum-bichray-by-noor-ul-ain-complete-novelette/#flipbook-df_21163/1/',img:'covers/ab-ke-hum-bichhde.jpg',ur:'اب کے ہم بچھڑے',tr:'Ab Ka Hum Bichary',
    line:'',
    about:["باران اور لالین کی محبت صرف جذبات کی کہانی نہیں بلکہ قربانی، جدائی، انتقام اور وفاداری کا امتحان ہے۔ جائیداد کی لالچ، اغوا، جان لیوا تعاقب اور گولیوں کی بارش کے درمیان دونوں ہر آزمائش کا سامنا کرتے ہیں۔", "کیا ان کی محبت ہر سازش پر غالب آ سکے گی، یا قسمت انہیں ہمیشہ کے لیے جدا کر دے گی؟"],
-   syn:'Some partings only look final in hindsight. A novel of distance, waiting and the people we carry with us long after we have let go.',
    motif:'boats',p:{a:'#e5eff6',b:'#bdd3e3',ink:'#2d475f',lt:'#f6fbfe',gr:'#86a8c2'}},
   {slug:'dastan-baqi-hai',img:'covers/dastan-baqi-hai.jpg',ur:'داستان باقی ہے',tr:'Dastaan Baqi Hai',
-   line:'کچھ کہانیاں ختم نہیں ہوتیں، بس ٹھہر جاتی ہیں۔',
-   syn:'When an old trunk of letters is opened after many years, a family learns that the story they were told was only half of it. Stories about memory, inheritance and the words that outlive us.',
+   line:'',
    motif:'book',p:{a:'#e4f2ef',b:'#9fcac6',ink:'#151c2c',lt:'#f4fbf9',gr:'#5e97a8'}}
 ];
 
@@ -119,7 +113,9 @@ const cover=n=>{
   <path d="M118 118H140M160 118H182" stroke="${p.ink}" stroke-opacity=".4"/><circle cx="150" cy="118" r="2.5" fill="${p.ink}" opacity=".5"/>
   <text x="150" y="405" text-anchor="middle" direction="rtl" font-family="'Noto Nastaliq Urdu',serif" font-size="15" fill="${p.lt}">نورالعین</text></svg>`;
 };
-const bookCard=n=>`<a class="book" href="novel.html#${n.slug}"><span class="cover">${cover(n)}</span><span class="t-ur ur" lang="ur" dir="rtl">${n.ur}</span>${n.tag?`<span class="t-tag">${n.tag}</span>`:''}</a>`;
+const kindOf=n=>n.kind||'novelette';
+const pageFor=n=>kindOf(n)==='novel'?'novels.html':'novel.html';
+const bookCard=n=>`<a class="book" href="${pageFor(n)}#${n.slug}"><span class="cover">${cover(n)}</span><span class="t-ur ur" lang="ur" dir="rtl">${n.ur}</span>${n.tag?`<span class="t-tag">${n.tag}</span>`:''}</a>`;
 
 /* ---------- page wiring ---------- */
 const page=document.body.dataset.page;
@@ -138,30 +134,32 @@ if(upc){
 const view=document.getElementById('view');
 const renderNovel=()=>{
   const slug=location.hash.slice(1),i=NOVELS.findIndex(n=>n.slug===slug);
+  const KIND=page==='novels'?'novel':'novelette',LIST=NOVELS.filter(n=>kindOf(n)===KIND);
   if(i<0){
-    document.title='Novelettes · Noor-ul-Ain';
+    const H=KIND==='novel'?'Novels':'Novelettes / Afsana';
+    document.title=(KIND==='novel'?'Novels':'Novelettes')+' · Noor-ul-Ain';
     view.innerHTML=`<section class="band"><div class="wrap">
-      <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:8px">Novelettes / Afsana</h1>
-      <p class="muted" style="max-width:52ch;margin-bottom:clamp(30px,4vw,56px)">Urdu novelettes and afsanay by Noor-ul-Ain. Choose a cover to read more.</p>
-      <div class="list">${NOVELS.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
+      <h1 style="font-size:clamp(42px,6vw,72px);margin-bottom:clamp(30px,4vw,56px)">${H}</h1>
+      <div class="list">${LIST.map(n=>`<a class="row" href="#${n.slug}"><span class="cover">${cover(n)}</span>
         <div><p class="ur title" lang="ur" dir="rtl">${n.ur}</p><p class="tr">${n.tr}</p>
+        ${n.tag?`<p style="margin:0 0 10px"><span class="pill">${n.tag}</span></p>`:''}
         ${n.line?`<p class="ur" lang="ur" dir="rtl" style="font-size:19px;text-align:left;color:var(--accent);margin-bottom:8px">${n.line}</p>`:''}
-        ${n.about?(n.about.length?`<p class="ur d-about" lang="ur" dir="rtl">${n.about[0]}</p>`:''):`<p style="max-width:60ch">${n.syn}</p>`}<span class="more-link">Read more</span></div></a>`).join('')}</div>
-      <p class="note" style="margin-top:28px">English synopses are placeholders.</p></div></section>`;
+        ${n.about&&n.about.length?`<p class="ur d-about" lang="ur" dir="rtl">${n.about[0]}</p>`:''}<span class="more-link">Read more</span></div></a>`).join('')}</div>
+      </div></section>`;
     return;
   }
-  const L=NOVELS.length,n=NOVELS[i],prev=NOVELS[(i+L-1)%L],next=NOVELS[(i+1)%L];
+  const n=NOVELS[i],SAME=NOVELS.filter(o=>kindOf(o)===kindOf(n)),L=SAME.length,k=SAME.indexOf(n),prev=SAME[(k+L-1)%L],next=SAME[(k+1)%L];
   document.title=n.tr+' · Noor-ul-Ain';
   view.innerHTML=`<section class="band detail-band" style="--tint:${n.p.b}"><div class="wrap">
     <div class="detail"><span class="cover">${cover(n)}</span>
     <div><h1 class="ur d-ur" lang="ur" dir="rtl">${n.ur}</h1>
       <p class="d-tr" style="margin-bottom:22px">${n.tr}</p>
       ${n.line?`<p class="ur d-line" lang="ur" dir="rtl">${n.line}</p>`:''}
-      ${n.about?n.about.map(t=>`<p class="ur d-about" lang="ur" dir="rtl">${t}</p>`).join(''):`<p style="max-width:58ch">${n.syn}</p>`}
+      ${(n.about||[]).map(t=>`<p class="ur d-about" lang="ur" dir="rtl">${t}</p>`).join('')}
       <ul class="meta"><li>Urdu</li><li>${n.form||'Novelette'}</li>${n.status?`<li>${n.status}</li>`:''}${n.genre?`<li>${n.genre}</li>`:''}${n.tag?`<li>${n.tag}</li>`:''}</ul>
       <div class="actions">${n.read?`<a class="btn" href="${n.read}">Read on Novel Studio</a><a class="btn ghost" href="${IG}">Ask on Instagram</a>`:`<a class="btn" href="${IG}">Ask on Instagram</a>`}</div>
-      ${n.about&&n.img?'':`<p class="note" style="margin-top:18px">${n.img?'Synopsis is a placeholder.':'Cover and synopsis are placeholders.'}</p>`}</div></div>
-    <div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div></div></section>
+      </div></div>
+    ${L>1?`<div class="pager"><a href="#${prev.slug}">← <span class="ur" lang="ur" dir="rtl">${prev.ur}</span></a><a href="#${next.slug}"><span class="ur" lang="ur" dir="rtl">${next.ur}</span> →</a></div>`:''}</div></section>
     <section class="band"><div class="wrap"><h2>More by Noor-ul-Ain</h2>
     <div class="others">${NOVELS.filter(o=>o!==n).map(bookCard).join('')}</div></div></section>`;
 };
