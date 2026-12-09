@@ -2,7 +2,7 @@
 /* ---------- the books: kind 'novel' lists on novels.html, everything else on novel.html (novelettes) ---------- */
 const IG='https://www.instagram.com/noorulain_nn/';
 const NOVELS=[
-  {slug:'saaye-gawah-hain',kind:'novel',upcoming:true,form:'Novel',tag:'Ongoing',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
+  {slug:'saaye-gawah-hain',kind:'novel',upcoming:true,form:'Novel',tag:'Upcoming',img:'covers/saaye-gawah-hain.jpg',ur:'سائے گواہ ہیں',tr:'Saaye Gawah Hain',
    line:'سائے اچھے ہوں یا برے، آپ کا پیچھا کبھی نہیں چھوڑتے۔',about:[]},
   {slug:'dastan-e-inkaar',read:'https://novelstudiopk.com/2026/02/20/novels/complete-novels/dastan-e-inkar-by-noor-ul-ain-complete/#flipbook-df_18802/1/',img:'covers/dastan-e-inkaar.jpg',ur:'داستانِ انکار',tr:'Dastan e Inkar',
    line:'کچھ کہانیاں محبت سے شروع ہوتی ہیں، اور انا پر ختم ہو جاتی ہیں۔',status:'Complete',genre:'Romantic tragedy, family drama',
